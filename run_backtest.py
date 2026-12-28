@@ -9,7 +9,7 @@ import pandas as pd
 from src.backtest.engine import run_backtest
 from src.backtest.metrics import performance_summary
 from src.backtest.plots import add_drawdown_series
-from src.backtest.strategies import sma_crossover
+from src.backtest.strategies import sma_crossover, mean_reversion
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results"
@@ -18,6 +18,7 @@ STRATEGIES = {
     "buy_and_hold": lambda close: pd.Series(1.0, index=close.index),
     "sma_long_short": lambda close: sma_crossover(close),
     "sma_long_flat": lambda close: sma_crossover(close).clip(lower=0.0),
+    "mean_reversion": lambda close: mean_reversion(close),
 }
 
 
